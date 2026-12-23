@@ -3,64 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leonardo Frias | 3D projects</title>
+<title>Leonardo Frias</title>
 <style>
-  body { margin:0; background:#000; color:#ddd; font:15px/1.6 "Courier New", monospace; }
-  .wrap { max-width:980px; margin:auto; padding:20px; }
-  h1 { font-size:clamp(2.2rem, 9vw, 4.5rem); margin:0; text-align:center; }
+  body { margin:0; background:#000; color:#ddd; font:16px/1.6 "Courier New", monospace; }
+  .wrap { max-width:800px; margin:auto; padding:20px; text-align:center; }
+  h1 { font-size:clamp(2.2rem, 9vw, 4rem); margin:32px 0 16px; }
   a { color:#6cf; }
-  nav { display:flex; flex-wrap:wrap; justify-content:center; gap:24px; border-block:1px solid #555; padding:8px; }
-  .cols { display:flex; flex-wrap:wrap; gap:32px; margin-top:24px; }
-  main { flex:3 1 420px; min-width:0; }
-  aside { flex:1 1 200px; }
-  article { margin-bottom:48px; }
+  nav { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  nav a { border:1px solid #6cf; padding:4px 14px; text-decoration:none; }
+  nav a:hover { background:#6cf; color:#000; }
+  section { display:none; margin-top:32px; }
+  #home, section:target { display:block; }
+  main:has(section:target:not(#home)) #home { display:none; }
   model-viewer { display:block; width:100%; height:400px; background:#151515; }
-  .photos { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px; }
-  .photos div { aspect-ratio:1; border:1px dashed #555; display:grid; place-items:center; text-align:center; }
+  .photos { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
+  .photos div { aspect-ratio:1; border:1px dashed #555; display:grid; place-items:center; }
   .photos img { width:100%; aspect-ratio:1; object-fit:cover; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>LEONARDO FRIAS</h1>
-  <nav><a href="#home">HOME</a><a href="#archive">ARCHIVE</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav>
+  <nav><a href="#home">Home</a><a href="#about">About me</a><a href="#projects">Projects</a><a href="#pictures">Pictures</a><a href="#contact">Contact</a></nav>
 
-  <div class="cols">
-  <main id="home">
-    <article id="project1">
-      <h2>FEATURED MODEL</h2>
-      <p>Drag to rotate. Write how you made it here.</p>
-      <model-viewer src="model.glb" alt="Featured 3D model" camera-controls auto-rotate></model-viewer>
-    </article>
+  <main>
+    <section id="home">
+      <p>I like old tech, 3D and making things.</p>
+    </section>
 
-    <article id="project2">
-      <h2>STUDENT ANIMATION</h2>
-      <p>I collaborated on texturing and physics simulation for a student film at Belas Artes (SP), and I’m credited in it.</p>
-      <!-- Replace a box with: <img src="photo1.jpg" alt="Describe it"> -->
-      <div class="photos"><div>photo 1</div><div>photo 2</div><div>photo 3</div></div>
-    </article>
-
-    <article id="about">
-      <h2>ABOUT</h2>
-      <p>I’m a self-taught 3D artist from São Paulo, Brazil. I enjoy creating 3D animations and game assets. I also work in customer support.</p>
+    <section id="about">
+      <h2>ABOUT ME</h2>
+      <p>I’m a self-taught 3D artist from São Paulo, Brazil. I enjoy old tech, 3D animation and game assets. I also work in customer support.</p>
       <p><b>Experience:</b> freelance 3D and game asset design since 2022. Customer service representative at TaskUs, January to August 2026.</p>
       <p><b>Tools:</b> Blender (since 2020), Unreal Engine 5, Photoshop, CorelDRAW, DaVinci Resolve, CAD basics, Google Drive, Google Meet, Zoom, Microsoft Office, ChatGPT, Claude.</p>
       <p><b>Languages:</b> Portuguese (native), English (fluent), Spanish and Croatian (conversational).</p>
       <p><b>Awards:</b> 1st place, Entrepreneurship Course, Colégio D. Pedro II (2022), for a project using AI to read facial micro-expressions. Certificate of Recognition, Americana City Hall (2022).</p>
       <p><b>Courses:</b> Entrepreneurship (2021), Digital Sculpture on Udemy (2020), CAD and Photoshop/CorelDRAW at MicroPro School (2015 to 2017).</p>
-    </article>
+    </section>
 
-    <p id="contact"><b>CONTACT:</b> <a href="mailto:Leo.frias181@gmail.com">Leo.frias181@gmail.com</a></p>
+    <section id="projects">
+      <h2>PROJECTS</h2>
+      <h3>Featured model</h3>
+      <model-viewer src="model.glb" alt="Featured 3D model" camera-controls auto-rotate></model-viewer>
+      <h3>Student animation</h3>
+      <p>Texturing and physics simulation for a student film at Belas Artes (SP), credited in the film.</p>
+    </section>
+
+    <section id="pictures">
+      <h2>PICTURES</h2>
+      <!-- Replace a box with: <img src="photo1.jpg" alt="Describe it"> -->
+      <div class="photos"><div>photo 1</div><div>photo 2</div><div>photo 3</div></div>
+    </section>
+
+    <section id="contact">
+      <h2>CONTACT</h2>
+      <p><a href="mailto:Leo.frias181@gmail.com">Leo.frias181@gmail.com</a></p>
+    </section>
   </main>
-
-  <aside id="archive">
-    <h2>PROJECT DIRECTORY</h2>
-    <p><a href="#project1">FEATURED MODEL</a><br><a href="#project2">STUDENT ANIMATION</a></p>
-  </aside>
-  </div>
 </div>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
-</body>
-</html>
 </body>
 </html>
