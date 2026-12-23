@@ -3,63 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Dusty Drawer</title>
+<title>The Old Shed</title>
 <style>
-  body { margin:0; background:#000; color:#ddd; font:16px/1.6 "Courier New", monospace; }
-  .wrap { max-width:800px; margin:auto; padding:20px; text-align:center; }
-  h1 { font-size:clamp(2.2rem, 9vw, 4rem); margin:32px 0 16px; }
-  a { color:#6cf; }
-  nav { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
-  nav a { border:1px solid #6cf; padding:4px 14px; text-decoration:none; }
-  nav a:hover { background:#6cf; color:#000; }
-  section { display:none; margin-top:32px; }
-  #home, section:target { display:block; }
-  main:has(section:target:not(#home)) #home { display:none; }
-  model-viewer { display:block; width:100%; height:400px; background:#151515; }
-  .photos { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
-  .photos div { aspect-ratio:1; border:1px dashed #555; display:grid; place-items:center; }
-  .photos img { width:100%; aspect-ratio:1; object-fit:cover; }
+body{margin:0;background:#000;color:#ddd;font:16px/1.6 "Courier New",monospace}
+.wrap{max-width:800px;margin:auto;padding:20px;text-align:center}
+h1{font-size:clamp(2.2rem,9vw,4rem);margin:32px 0 16px}
+a{color:#6cf}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+nav a{border:1px solid #6cf;padding:4px 14px;text-decoration:none}
+nav a:hover{background:#6cf;color:#000}
+section{display:none;margin-top:32px}
+#home,section:target{display:block}
+main:has(section:target:not(#home)) #home{display:none}
+model-viewer{display:block;width:100%;height:400px;background:#151515}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.photos a{font-size:13px;text-decoration:none}
+.photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>The Dusty Drawer</h1>
-  <nav><a href="#home">Home</a><a href="#about">About me</a><a href="#projects">Projects</a><a href="#pictures">Pictures</a><a href="#contact">Contact</a></nav>
-
-  <main>
-    <section id="home">
-      <p>I like old tech, 3D and making things.</p>
-    </section>
-
-    <section id="about">
-      <h2>ABOUT ME</h2>
-      <p>I’m a self-taught 3D artist from São Paulo, Brazil. I enjoy old tech, 3D animation and game assets. I also work in customer support.</p>
-      <p><b>Experience:</b> freelance 3D and game asset design since 2022. Customer service representative at TaskUs, January to August 2026.</p>
-      <p><b>Tools:</b> Blender (since 2020), Unreal Engine 5, Photoshop, CorelDRAW, DaVinci Resolve, CAD basics, Google Drive, Google Meet, Zoom, Microsoft Office, ChatGPT, Claude.</p>
-      <p><b>Languages:</b> Portuguese (native), English (fluent), Spanish and Croatian (conversational).</p>
-      <p><b>Awards:</b> 1st place, Entrepreneurship Course, Colégio D. Pedro II (2022), for a project using AI to read facial micro-expressions. Certificate of Recognition, Americana City Hall (2022).</p>
-      <p><b>Courses:</b> Entrepreneurship (2021), Digital Sculpture on Udemy (2020), CAD and Photoshop/CorelDRAW at MicroPro School (2015 to 2017).</p>
-    </section>
-
-    <section id="projects">
-      <h2>PROJECTS</h2>
-      <h3>Featured model</h3>
-      <model-viewer src="model.glb" alt="Featured 3D model" camera-controls auto-rotate></model-viewer>
-      <h3>Student animation</h3>
-      <p>Texturing and physics simulation for a student film at Belas Artes (SP), credited in the film.</p>
-    </section>
-
-    <section id="pictures">
-      <h2>PICTURES</h2>
-      <!-- Replace a box with: <img src="photo1.jpg" alt="Describe it"> -->
-      <div class="photos"><div>photo 1</div><div>photo 2</div><div>photo 3</div></div>
-    </section>
-
-    <section id="contact">
-      <h2>CONTACT</h2>
-      <p><a href="mailto:Leo.frias181@gmail.com">Leo.frias181@gmail.com</a></p>
-    </section>
-  </main>
+<h1>THE OLD SHED</h1>
+<nav><a href="#home">Home</a><a href="#about">About me</a><a href="#projects">Projects</a><a href="#pictures">Pictures</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="home"><p>Young guy, old tech. I was born late and I’m making up for it.</p></section>
+<section id="about"><h2>ABOUT ME</h2>
+<p>I’m a self-taught 3D artist from São Paulo, Brazil. I enjoy old tech, 3D animation and game assets. I also work in customer support.</p>
+<p><b>Experience:</b> freelance 3D and game asset design since 2022. Customer service representative at TaskUs, January to August 2026.</p>
+<p><b>Tools:</b> Blender (since 2020), Unreal Engine 5, Photoshop, CorelDRAW, DaVinci Resolve, CAD basics, Google Drive, Google Meet, Zoom, Microsoft Office, ChatGPT, Claude.</p>
+<p><b>Languages:</b> Portuguese (native), English (fluent), Spanish and Croatian (conversational).</p>
+<p><b>Awards:</b> 1st place, Entrepreneurship Course, Colégio D. Pedro II (2022), for a project using AI to read facial micro-expressions. Certificate of Recognition, Americana City Hall (2022).</p>
+<p><b>Courses:</b> Entrepreneurship (2021), Digital Sculpture on Udemy (2020), CAD and Photoshop/CorelDRAW at MicroPro School (2015 to 2017).</p>
+</section>
+<section id="projects"><h2>PROJECTS</h2>
+<h3>Featured model</h3>
+<model-viewer src="model.glb" alt="Featured 3D model" camera-controls auto-rotate></model-viewer>
+<h3>Student animation</h3>
+<p>Texturing and physics simulation for a student film at Belas Artes (SP), credited in the film.</p>
+</section>
+<section id="pictures"><h2>PICTURES</h2>
+<h3>My camera collection</h3>
+<div class="photos">
+<a href="images/samsung-sdc415.jpg"><img src="images/samsung-sdc415.jpg" alt="Samsung SDC-415PH" loading="lazy">Samsung SDC-415PH</a>
+<a href="images/samsung-sccb2031.jpg"><img src="images/samsung-sccb2031.jpg" alt="Samsung SCC-B2031P" loading="lazy">Samsung SCC-B2031P</a>
+<a href="images/cpc316-a.jpg"><img src="images/cpc316-a.jpg" alt="CPC316ZP camera" loading="lazy">CPC316ZP camera</a>
+<a href="images/cpc316-b.jpg"><img src="images/cpc316-b.jpg" alt="CPC316ZP from the side" loading="lazy">CPC316ZP from the side</a>
+<a href="images/cpc316-c.jpg"><img src="images/cpc316-c.jpg" alt="Another CPC316ZP" loading="lazy">Another CPC316ZP</a>
+<a href="images/lyncam.jpg"><img src="images/lyncam.jpg" alt="Lyncam 12 V camera" loading="lazy">Lyncam 12 V camera</a>
+<a href="images/dvc-sc205hx.jpg"><img src="images/dvc-sc205hx.jpg" alt="DVC SC205HX, imported 2003" loading="lazy">DVC SC205HX, imported 2003</a>
+<a href="images/samsung-sdc415-mount.jpg"><img src="images/samsung-sdc415-mount.jpg" alt="Samsung SDC-415PH on its mount" loading="lazy">Samsung SDC-415PH on its mount</a>
+</div>
+<h3>CCD camera boards</h3>
+<div class="photos">
+<a href="images/ccd-sensor.jpg"><img src="images/ccd-sensor.jpg" alt="CCD image sensor" loading="lazy">CCD image sensor</a>
+<a href="images/sony-board.jpg"><img src="images/sony-board.jpg" alt="Board with Sony chip" loading="lazy">Board with Sony chip</a>
+<a href="images/stacked-boards.jpg"><img src="images/stacked-boards.jpg" alt="Stacked boards from the side" loading="lazy">Stacked boards from the side</a>
+</div>
+<h3>Inside another camera</h3>
+<div class="photos">
+<a href="images/main-board-1.jpg"><img src="images/main-board-1.jpg" alt="Main board with wires" loading="lazy">Main board with wires</a>
+<a href="images/main-board-2.jpg"><img src="images/main-board-2.jpg" alt="Main board in its housing" loading="lazy">Main board in its housing</a>
+<a href="images/main-board-3.jpg"><img src="images/main-board-3.jpg" alt="Main board close up" loading="lazy">Main board close up</a>
+<a href="images/opened-up.jpg"><img src="images/opened-up.jpg" alt="Camera opened up" loading="lazy">Camera opened up</a>
+<a href="images/connector-1.jpg"><img src="images/connector-1.jpg" alt="Three-wire connector" loading="lazy">Three-wire connector</a>
+<a href="images/connector-2.jpg"><img src="images/connector-2.jpg" alt="Connector close up" loading="lazy">Connector close up</a>
+<a href="images/rear-board-1.jpg"><img src="images/rear-board-1.jpg" alt="Rear board" loading="lazy">Rear board</a>
+<a href="images/rear-board-2.jpg"><img src="images/rear-board-2.jpg" alt="Rear board in hand" loading="lazy">Rear board in hand</a>
+<a href="images/rear-board-3.jpg"><img src="images/rear-board-3.jpg" alt="Rear board removed" loading="lazy">Rear board removed</a>
+</div>
+<h3>Ports and cameras</h3>
+<div class="photos">
+<a href="images/back-panel.jpg"><img src="images/back-panel.jpg" alt="Back panel and video plug" loading="lazy">Back panel and video plug</a>
+<a href="images/terminal-1.jpg"><img src="images/terminal-1.jpg" alt="Screw terminal" loading="lazy">Screw terminal</a>
+<a href="images/terminal-2.jpg"><img src="images/terminal-2.jpg" alt="Terminal from the side" loading="lazy">Terminal from the side</a>
+<a href="images/samsung-camera.jpg"><img src="images/samsung-camera.jpg" alt="Samsung camera, May 2010" loading="lazy">Samsung camera, May 2010</a>
+<a href="images/terminal-marked.jpg"><img src="images/terminal-marked.jpg" alt="Terminal marked plus and minus" loading="lazy">Terminal marked plus and minus</a>
+</div>
+<h3>Power inverter teardown</h3>
+<div class="photos">
+<a href="images/inverter-wires.jpg"><img src="images/inverter-wires.jpg" alt="Inverter board and wiring" loading="lazy">Inverter board and wiring</a>
+<a href="images/inverter-case.jpg"><img src="images/inverter-case.jpg" alt="Inverter case" loading="lazy">Inverter case</a>
+<a href="images/inverter-side.jpg"><img src="images/inverter-side.jpg" alt="Inverter board from the side" loading="lazy">Inverter board from the side</a>
+<a href="images/inverter-open.jpg"><img src="images/inverter-open.jpg" alt="Inverter opened up" loading="lazy">Inverter opened up</a>
+<a href="images/inverter-dc-plug.jpg"><img src="images/inverter-dc-plug.jpg" alt="Inverter board with DC plug" loading="lazy">Inverter board with DC plug</a>
+<a href="images/inverter-top.jpg"><img src="images/inverter-top.jpg" alt="Inverter board from above" loading="lazy">Inverter board from above</a>
+</div>
+</section>
+<section id="contact"><h2>CONTACT</h2><p><a href="mailto:Leo.frias181@gmail.com">Leo.frias181@gmail.com</a></p></section>
+</main>
 </div>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </body>
