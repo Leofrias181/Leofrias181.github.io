@@ -3,68 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leonardo Frias | 3D artist</title>
+<title>Leonardo Frias | 3D projects</title>
 <style>
-  :root { --bg:#eef0f4; --panel:#fff; --text:#18212f; --accent:#2449d8; color-scheme: light dark; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#1d222b; --panel:#2a313d; --text:#eef1f6; --accent:#8fb0ff; }
-  }
-  html { scroll-behavior:smooth; }
-  body { margin:0; font-family:"Trebuchet MS", system-ui, sans-serif; line-height:1.6; background:var(--bg); color:var(--text); }
-  main { max-width:880px; margin:auto; padding:24px; }
-  nav { display:flex; flex-wrap:wrap; gap:20px; }
-  a { color:var(--accent); }
-  h1 { font-size:clamp(2.4rem, 9vw, 4.5rem); line-height:1.05; margin:56px 0 12px; }
-  h2 { margin-top:56px; border-bottom:2px solid var(--accent); }
-  h3 { margin-bottom:0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
-  .card, model-viewer, .slot { background:var(--panel); }
-  .card { padding:4px 18px; }
-  model-viewer { display:block; width:100%; height:420px; margin-bottom:16px;
-    background-image:linear-gradient(#8884 1px, transparent 1px), linear-gradient(90deg, #8884 1px, transparent 1px);
-    background-size:32px 32px; }
-  .slot { aspect-ratio:4/3; display:grid; place-items:center; }
+  body { margin:0; background:#000; color:#ddd; font:15px/1.6 "Courier New", monospace; }
+  .wrap { max-width:980px; margin:auto; padding:20px; }
+  h1 { font-size:clamp(2.2rem, 9vw, 4.5rem); margin:0; text-align:center; }
+  a { color:#6cf; }
+  nav { display:flex; flex-wrap:wrap; justify-content:center; gap:24px; border-block:1px solid #555; padding:8px; }
+  .cols { display:flex; flex-wrap:wrap; gap:32px; margin-top:24px; }
+  main { flex:3 1 420px; min-width:0; }
+  aside { flex:1 1 200px; }
+  article { margin-bottom:48px; }
+  model-viewer { display:block; width:100%; height:400px; background:#151515; }
+  .photos { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px; }
+  .photos div { aspect-ratio:1; border:1px dashed #555; display:grid; place-items:center; text-align:center; }
+  .photos img { width:100%; aspect-ratio:1; object-fit:cover; }
 </style>
 </head>
 <body>
-<main>
-  <nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">3D work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="wrap">
+  <h1>LEONARDO FRIAS</h1>
+  <nav><a href="#home">HOME</a><a href="#archive">ARCHIVE</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav>
 
-  <h1>Leonardo Frias</h1>
-  <p>Self-taught 3D artist from São Paulo, Brazil.</p>
+  <div class="cols">
+  <main id="home">
+    <article id="project1">
+      <h2>FEATURED MODEL</h2>
+      <p>Drag to rotate. Write how you made it here.</p>
+      <model-viewer src="model.glb" alt="Featured 3D model" camera-controls auto-rotate></model-viewer>
+    </article>
 
-  <h2 id="about">About</h2>
-  <p>I enjoy creating 3D animations and game assets, and I’ve been working in Blender since 2020. I also work in customer support, helping people by phone, email and chat.</p>
-  <p>I speak Portuguese (native), English (fluent), Spanish and Croatian (conversational).</p>
+    <article id="project2">
+      <h2>STUDENT ANIMATION</h2>
+      <p>I collaborated on texturing and physics simulation for a student film at Belas Artes (SP), and I’m credited in it.</p>
+      <!-- Replace a box with: <img src="photo1.jpg" alt="Describe it"> -->
+      <div class="photos"><div>photo 1</div><div>photo 2</div><div>photo 3</div></div>
+    </article>
 
-  <h2 id="experience">Experience</h2>
-  <h3>Freelance 3D and game asset designer</h3>
-  <p>Since 2022. Working directly with clients on multiple projects.</p>
-  <h3>Customer service representative, TaskUs</h3>
-  <p>January to August 2026, remote. Phone, email and chat support in Portuguese and English.</p>
-  <h3>Student animation project, Belas Artes (SP)</h3>
-  <p>Collaborator on texturing and physics simulation, credited in the film.</p>
+    <article id="about">
+      <h2>ABOUT</h2>
+      <p>I’m a self-taught 3D artist from São Paulo, Brazil. I enjoy creating 3D animations and game assets. I also work in customer support.</p>
+      <p><b>Experience:</b> freelance 3D and game asset design since 2022. Customer service representative at TaskUs, January to August 2026.</p>
+      <p><b>Tools:</b> Blender (since 2020), Unreal Engine 5, Photoshop, CorelDRAW, DaVinci Resolve, CAD basics, Google Drive, Google Meet, Zoom, Microsoft Office, ChatGPT, Claude.</p>
+      <p><b>Languages:</b> Portuguese (native), English (fluent), Spanish and Croatian (conversational).</p>
+      <p><b>Awards:</b> 1st place, Entrepreneurship Course, Colégio D. Pedro II (2022), for a project using AI to read facial micro-expressions. Certificate of Recognition, Americana City Hall (2022).</p>
+      <p><b>Courses:</b> Entrepreneurship (2021), Digital Sculpture on Udemy (2020), CAD and Photoshop/CorelDRAW at MicroPro School (2015 to 2017).</p>
+    </article>
 
-  <h2 id="work">3D work</h2>
-  <model-viewer src="model.glb" alt="Featured 3D model by Leonardo Frias" camera-controls auto-rotate></model-viewer>
-  <div class="grid">
-    <!-- Replace a slot with: <img src="render1.jpg" alt="Describe it" width="100%"> -->
-    <div class="slot">Render coming soon</div>
-    <div class="slot">Animation coming soon</div>
-    <div class="slot">Game asset coming soon</div>
+    <p id="contact"><b>CONTACT:</b> <a href="mailto:Leo.frias181@gmail.com">Leo.frias181@gmail.com</a></p>
+  </main>
+
+  <aside id="archive">
+    <h2>PROJECT DIRECTORY</h2>
+    <p><a href="#project1">FEATURED MODEL</a><br><a href="#project2">STUDENT ANIMATION</a></p>
+  </aside>
   </div>
-
-  <h2 id="skills">Skills</h2>
-  <div class="grid">
-    <div class="card"><h3>3D and creative</h3><p>Blender, Unreal Engine 5, Photoshop, CorelDRAW, DaVinci Resolve, CAD basics</p></div>
-    <div class="card"><h3>Everyday tools</h3><p>Google Drive, Google Meet, Zoom, Microsoft Office, ChatGPT, Claude</p></div>
-    <div class="card"><h3>Awards</h3><p>1st place, Entrepreneurship Course, Colégio D. Pedro II (2022), for a project using AI to read facial micro-expressions.</p><p>Certificate of Recognition, Americana City Hall (2022).</p></div>
-    <div class="card"><h3>Courses</h3><p>Entrepreneurship (2021), Digital Sculpture on Udemy (2020), CAD and Photoshop/CorelDRAW at MicroPro School (2015 to 2017)</p></div>
-  </div>
-
-  <h2 id="contact">Contact</h2>
-  <p><a href="mailto:Leo.frias181@gmail.com">Leo.frias181@gmail.com</a></p>
-</main>
+</div>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</body>
+</html>
 </body>
 </html>
