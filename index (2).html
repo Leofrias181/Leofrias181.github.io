@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Old Shed</title>
+<style>
+body{margin:0;background:#000;color:#ddd;font:16px/1.6 "Courier New",monospace}
+.wrap{max-width:800px;margin:auto;padding:20px;text-align:center}
+h1{font-size:clamp(2.2rem,9vw,4rem);margin:32px 0 16px}
+a{color:#6cf}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+nav a{border:1px solid #6cf;padding:4px 14px;text-decoration:none}
+nav a:hover{background:#6cf;color:#000}
+section{display:none;margin-top:32px}
+#home,section:target{display:block}
+main:has(section:target:not(#home)) #home{display:none}
+model-viewer{display:block;width:100%;height:400px;background:#151515}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.photos a{font-size:13px;text-decoration:none}
+.photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.cards div{border:1px solid #555;padding:10px}
+ul{text-align:left}
+video{display:block;width:100%;margin:12px 0;background:#151515}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>THE OLD SHED</h1>
+<nav><a href="#home">Home</a><a href="#about">About me</a><a href="#projects">Projects</a><a href="#pictures">Pictures</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="home"><p>I like old tech, 3D and making things.</p></section>
+<section id="about"><h2>ABOUT ME</h2>
+<p>I’m a self-taught 3D artist from São Paulo, Brazil. I enjoy old tech, 3D animation and game assets. I also work in customer support.</p>
+<p><b>Experience:</b> freelance 3D and game asset design since 2022. Customer service representative at TaskUs, January to August 2026.</p>
+<p><b>Tools:</b> Blender (since 2020), Unreal Engine 5, Photoshop, CorelDRAW, DaVinci Resolve, CAD basics, Google Drive, Google Meet, Zoom, Microsoft Office, ChatGPT, Claude.</p>
+<p><b>Languages:</b> Portuguese (native), English (fluent), Spanish and Croatian (conversational).</p>
+<p><b>Awards:</b> 1st place, Entrepreneurship Course, Colégio D. Pedro II (2022), for a project using AI to read facial micro-expressions. Certificate of Recognition, Americana City Hall (2022).</p>
+<p><b>Courses:</b> Entrepreneurship (2021), Digital Sculpture on Udemy (2020), CAD and Photoshop/CorelDRAW at MicroPro School (2015 to 2017).</p>
+</section>
+<section id="projects"><h2>PROJECTS</h2>
+<h3>Fast 3D storyboard test</h3>
+<p>I wanted a fast way to test scenes and storyboards. A friend ran an AI model locally to create the character texture, then I rigged the character, built scenes in Blender and rendered them. It worked. The catch: I depended on my friend's computer being available to make new variations, but it was an interesting test.</p>
+<model-viewer src="model.glb" alt="3D model of my armored robot character" camera-controls auto-rotate exposure="0.8" shadow-intensity="1"></model-viewer>
+<p>Drag to rotate, pinch or scroll to zoom. The colors are the ones baked into the model.</p>
+<video controls playsinline preload="none" poster="videos/test1.jpg" src="videos/test1.mp4"></video>
+<video controls playsinline preload="none" poster="videos/test2.jpg" src="videos/test2.mp4"></video>
+<div class="photos">
+<a href="images/render-axe.jpg"><img src="images/render-axe.jpg" alt="Character with axe, rocky scene" loading="lazy">Character with axe, rocky scene</a>
+<a href="images/render-compare.jpg"><img src="images/render-compare.jpg" alt="Textured and untextured, side by side" loading="lazy">Textured and untextured, side by side</a>
+<a href="images/render-stage.jpg"><img src="images/render-stage.jpg" alt="Character on a lit floor" loading="lazy">Character on a lit floor</a>
+</div>
+<h3>Analog camera project</h3>
+<p>Giving old CCTV cameras a new life. The plan: use the DC ones for portable analog video, experiment with them, and later make circuit-bent analog footage.</p>
+<h3>First test: studio jam</h3>
+<p>One of my first tests with the Samsung SCC-B2031P: a jam with some colleagues, cut into a short collection of clips with audio from my phone. The camera runs on AC, so I could only go as far as its cable.</p>
+<a href="images/scc-b2031p.jpg"><img src="images/scc-b2031p.jpg" alt="Samsung SCC-B2031P camera" style="width:100%" loading="lazy"></a>
+<video controls playsinline preload="none" poster="videos/jam.jpg" src="videos/jam.mp4"></video>
+<h3>Festival footage</h3>
+<p>My colleagues playing a concert at a festival.</p>
+<video controls playsinline preload="none" poster="videos/festival.jpg" src="videos/festival.mp4"></video>
+<h3>Portable camera (now testing)</h3>
+<p>SH-311G Super HAD CCD camera, 470 TVL, 0.01 lux, DC 12V 250mA, on a folding U-grip with a phone holder.</p>
+<div class="photos">
+<a href="images/rig-right.jpg"><img src="images/rig-right.jpg" alt="The portable rig" loading="lazy">The portable rig</a>
+<a href="images/rig-left.jpg"><img src="images/rig-left.jpg" alt="Other side, with phone holder" loading="lazy">Other side, with phone holder</a>
+<a href="images/rig-label.jpg"><img src="images/rig-label.jpg" alt="SH-311G label" loading="lazy">SH-311G label</a>
+<a href="images/rig-back.jpg"><img src="images/rig-back.jpg" alt="Rig from behind" loading="lazy">Rig from behind</a>
+</div>
+<h3>The cameras</h3>
+<div class="cards">
+<div><b>Samsung SCC-B2031P</b><br>Power: AC 220–240V, 50Hz, 3.5W<br>Lens: Tamron 2.8–11mm 1/3″ aspherical</div>
+<div><b>Samsung SDC-415PH #1</b><br>Power: AC 230V, 50Hz, 4.0W<br>Lens: DVC 3.5–8mm F1.4</div>
+<div><b>Samsung SDC-415PH #2</b><br>Power: AC 230V, 50Hz, 4.0W<br>Lens: DVC 3.5–8mm F1.4</div>
+<div><b>Lyncam LC-33L1L-3C12</b><br>Power: <b>DC 12V, 110mA</b><br>Lens: Computar 3.5–8mm F1.4</div>
+<div><b>DVC SC205HX</b><br>Power: AC 220V<br>Lens: DVC 3.5–8mm F1.4</div>
+<div><b>CPCAM CPC316ZP/230 #1</b><br>Power: AC 230V<br>Lens: Computar 3.5–8mm F1.4</div>
+<div><b>CPCAM CPC316ZP/230 #2</b><br>Power: AC 230V<br>Lens: Computar 3.5–8mm F1.4</div>
+<div><b>CPCAM CPC316ZP/230 #3</b><br>Power: AC 230V<br>Lens: Computar 3.5–8mm F1.4</div>
+</div>
+<h3>Accessories and equipment</h3>
+<ul>
+<li>5× DC female screw terminal adapters (5.5×2.1mm)</li>
+<li>6× RCA male to BNC male adapters</li>
+<li>1× BNC male to RCA female adapter</li>
+<li>1× EasyCAP USB video capture device (UTV007 / STK1160 type)</li>
+<li>1× foldable U-grip camera holder</li>
+<li>1× male-to-male threaded camera mount adapter</li>
+<li>1× mini UPS battery pack: 12V DC, 6000mAh, 72Wh</li>
+</ul>
+<h3>Student animation</h3>
+<p>Texturing and physics simulation for a student film at Belas Artes (SP), credited in the film.</p>
+</section>
+<section id="pictures"><h2>PICTURES</h2>
+<h3>My camera collection</h3>
+<div class="photos">
+<a href="images/samsung-sdc415.jpg"><img src="images/samsung-sdc415.jpg" alt="Samsung SDC-415PH" loading="lazy">Samsung SDC-415PH</a>
+<a href="images/samsung-sccb2031.jpg"><img src="images/samsung-sccb2031.jpg" alt="Samsung SCC-B2031P" loading="lazy">Samsung SCC-B2031P</a>
+<a href="images/cpc316-a.jpg"><img src="images/cpc316-a.jpg" alt="CPC316ZP camera" loading="lazy">CPC316ZP camera</a>
+<a href="images/cpc316-b.jpg"><img src="images/cpc316-b.jpg" alt="CPC316ZP from the side" loading="lazy">CPC316ZP from the side</a>
+<a href="images/cpc316-c.jpg"><img src="images/cpc316-c.jpg" alt="Another CPC316ZP" loading="lazy">Another CPC316ZP</a>
+<a href="images/lyncam.jpg"><img src="images/lyncam.jpg" alt="Lyncam 12 V camera" loading="lazy">Lyncam 12 V camera</a>
+<a href="images/dvc-sc205hx.jpg"><img src="images/dvc-sc205hx.jpg" alt="DVC SC205HX, imported 2003" loading="lazy">DVC SC205HX, imported 2003</a>
+<a href="images/samsung-sdc415-mount.jpg"><img src="images/samsung-sdc415-mount.jpg" alt="Samsung SDC-415PH on its mount" loading="lazy">Samsung SDC-415PH on its mount</a>
+</div>
+<h3>CCD camera boards</h3>
+<div class="photos">
+<a href="images/ccd-sensor.jpg"><img src="images/ccd-sensor.jpg" alt="CCD image sensor" loading="lazy">CCD image sensor</a>
+<a href="images/sony-board.jpg"><img src="images/sony-board.jpg" alt="Board with Sony chip" loading="lazy">Board with Sony chip</a>
+<a href="images/stacked-boards.jpg"><img src="images/stacked-boards.jpg" alt="Stacked boards from the side" loading="lazy">Stacked boards from the side</a>
+</div>
+<h3>Inside another camera</h3>
+<div class="photos">
+<a href="images/main-board-1.jpg"><img src="images/main-board-1.jpg" alt="Main board with wires" loading="lazy">Main board with wires</a>
+<a href="images/main-board-2.jpg"><img src="images/main-board-2.jpg" alt="Main board in its housing" loading="lazy">Main board in its housing</a>
+<a href="images/main-board-3.jpg"><img src="images/main-board-3.jpg" alt="Main board close up" loading="lazy">Main board close up</a>
+<a href="images/opened-up.jpg"><img src="images/opened-up.jpg" alt="Camera opened up" loading="lazy">Camera opened up</a>
+<a href="images/connector-1.jpg"><img src="images/connector-1.jpg" alt="Three-wire connector" loading="lazy">Three-wire connector</a>
+<a href="images/connector-2.jpg"><img src="images/connector-2.jpg" alt="Connector close up" loading="lazy">Connector close up</a>
+<a href="images/rear-board-1.jpg"><img src="images/rear-board-1.jpg" alt="Rear board" loading="lazy">Rear board</a>
+<a href="images/rear-board-2.jpg"><img src="images/rear-board-2.jpg" alt="Rear board in hand" loading="lazy">Rear board in hand</a>
+<a href="images/rear-board-3.jpg"><img src="images/rear-board-3.jpg" alt="Rear board removed" loading="lazy">Rear board removed</a>
+</div>
+<h3>Ports and cameras</h3>
+<div class="photos">
+<a href="images/back-panel.jpg"><img src="images/back-panel.jpg" alt="Back panel and video plug" loading="lazy">Back panel and video plug</a>
+<a href="images/terminal-1.jpg"><img src="images/terminal-1.jpg" alt="Screw terminal" loading="lazy">Screw terminal</a>
+<a href="images/terminal-2.jpg"><img src="images/terminal-2.jpg" alt="Terminal from the side" loading="lazy">Terminal from the side</a>
+<a href="images/samsung-camera.jpg"><img src="images/samsung-camera.jpg" alt="Samsung camera, May 2010" loading="lazy">Samsung camera, May 2010</a>
+<a href="images/terminal-marked.jpg"><img src="images/terminal-marked.jpg" alt="Terminal marked plus and minus" loading="lazy">Terminal marked plus and minus</a>
+</div>
+<h3>Power inverter teardown</h3>
+<div class="photos">
+<a href="images/inverter-wires.jpg"><img src="images/inverter-wires.jpg" alt="Inverter board and wiring" loading="lazy">Inverter board and wiring</a>
+<a href="images/inverter-case.jpg"><img src="images/inverter-case.jpg" alt="Inverter case" loading="lazy">Inverter case</a>
+<a href="images/inverter-side.jpg"><img src="images/inverter-side.jpg" alt="Inverter board from the side" loading="lazy">Inverter board from the side</a>
+<a href="images/inverter-open.jpg"><img src="images/inverter-open.jpg" alt="Inverter opened up" loading="lazy">Inverter opened up</a>
+<a href="images/inverter-dc-plug.jpg"><img src="images/inverter-dc-plug.jpg" alt="Inverter board with DC plug" loading="lazy">Inverter board with DC plug</a>
+<a href="images/inverter-top.jpg"><img src="images/inverter-top.jpg" alt="Inverter board from above" loading="lazy">Inverter board from above</a>
+</div>
+</section>
+<section id="contact"><h2>CONTACT</h2><p><a href="mailto:Leo.frias181@gmail.com">Leo.frias181@gmail.com</a></p></section>
+</main>
+</div>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</body>
+</html>
