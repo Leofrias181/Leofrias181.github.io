@@ -22,6 +22,7 @@ model-viewer{display:block;width:100%;height:400px;background:#151515}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .cards div{border:1px solid #555;padding:10px}
 ul{text-align:left}
+video{display:block;width:100%;margin:12px 0;background:#151515}
 </style>
 </head>
 <body>
@@ -39,6 +40,17 @@ ul{text-align:left}
 <p><b>Courses:</b> Entrepreneurship (2021), Digital Sculpture on Udemy (2020), CAD and Photoshop/CorelDRAW at MicroPro School (2015 to 2017).</p>
 </section>
 <section id="projects"><h2>PROJECTS</h2>
+<h3>Fast 3D storyboard test</h3>
+<p>I wanted a fast way to test scenes and storyboards. A friend ran an AI model locally to create the character texture, then I rigged the character, built scenes in Blender and rendered them. It worked. The catch: I depended on my friend's computer being available to make new variations, but it was an interesting test.</p>
+<model-viewer src="model.glb" alt="3D model of my armored robot character" camera-controls auto-rotate exposure="0.8" shadow-intensity="1"></model-viewer>
+<p>Drag to rotate, pinch or scroll to zoom. The colors are the ones baked into the model.</p>
+<video controls playsinline preload="none" poster="videos/test1.jpg" src="videos/test1.mp4"></video>
+<video controls playsinline preload="none" poster="videos/test2.jpg" src="videos/test2.mp4"></video>
+<div class="photos">
+<a href="images/render-axe.jpg"><img src="images/render-axe.jpg" alt="Character with axe, rocky scene" loading="lazy">Character with axe, rocky scene</a>
+<a href="images/render-compare.jpg"><img src="images/render-compare.jpg" alt="Textured and untextured, side by side" loading="lazy">Textured and untextured, side by side</a>
+<a href="images/render-stage.jpg"><img src="images/render-stage.jpg" alt="Character on a lit floor" loading="lazy">Character on a lit floor</a>
+</div>
 <h3>Analog camera project</h3>
 <p>Giving old CCTV cameras a new life. The plan: use the DC ones for portable analog video, experiment with them, and later make circuit-bent analog footage.</p>
 <h3>Portable camera (now testing)</h3>
@@ -70,8 +82,6 @@ ul{text-align:left}
 <li>1× male-to-male threaded camera mount adapter</li>
 <li>1× mini UPS battery pack: 12V DC, 6000mAh, 72Wh</li>
 </ul>
-<h3>Featured model</h3>
-<model-viewer src="model.glb" alt="Featured 3D model" camera-controls auto-rotate></model-viewer>
 <h3>Student animation</h3>
 <p>Texturing and physics simulation for a student film at Belas Artes (SP), credited in the film.</p>
 </section>
