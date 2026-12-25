@@ -35,6 +35,16 @@ nav a,details,.cards div{background:#000c}
 @media (max-width:900px){#chains{opacity:.45}}
 .stack a{display:block;margin:12px 0;font-size:13px;text-decoration:none}
 .stack img{display:block;width:100%;height:auto}
+/* Home page: centred menu, dark backing, slow glide to the top */
+.wrap::before{content:"";display:block;height:0;transition:height 1.2s ease-in-out}
+body.home .wrap::before{height:max(0px,calc(50vh - 165px));height:max(0px,calc(50svh - 165px))}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s;
+  background:radial-gradient(ellipse min(520px,70vw) 230px at 50% 50%,#000f 0,#000d 45%,#0000 100%)}
+body.home::after{opacity:1}
+h1,#home p{text-shadow:0 0 8px #000,0 0 16px #000}
+section:not(#home):target{animation:appear .7s .6s both}
+@keyframes appear{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wrap::before,body::after{transition:none}section:not(#home):target{animation:none}}
 </style>
 </head>
 <body>
@@ -169,6 +179,12 @@ nav a,details,.cards div{background:#000c}
 </main>
 </div>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+// Marks when we are on the home page, and starts other sections from the top
+function place(){document.body.classList.toggle('home', !location.hash || location.hash === '#home');}
+addEventListener('hashchange', () => { place(); scrollTo(0, 0); });
+place();
+</script>
 <canvas id="chains" aria-hidden="true"></canvas>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
@@ -202,6 +218,31 @@ const box = new THREE.Box3().setFromObject(gltf.scene);
 const size = box.getSize(new THREE.Vector3());
 gltf.scene.position.sub(box.getCenter(new THREE.Vector3()));
 
+// Home emblem: two large copies of the diamond link, cut from the same model
+let mesh; gltf.scene.traverse(o => { if (o.isMesh) mesh = o; });
+const source = mesh.geometry.toNonIndexed(), keep = {};
+const corners = source.attributes.position;
+for (const name in source.attributes) keep[name] = [];
+for (let t = 0; t < corners.count; t += 3) {
+  if (![t, t + 1, t + 2].every(v => corners.getY(v) > 2.7)) continue;   // top diamond only
+  for (const name in source.attributes) {
+    const a = source.attributes[name];
+    keep[name].push(...a.array.slice(t * a.itemSize, (t + 3) * a.itemSize));
+  }
+}
+const diamond = new THREE.BufferGeometry();
+for (const name in keep) diamond.setAttribute(name, new THREE.Float32BufferAttribute(keep[name], source.attributes[name].itemSize));
+diamond.center();
+const glow = mesh.material.clone();
+glow.transparent = true;
+glow.emissive.set(0xe0180c); glow.emissiveMap = glow.map;
+const emblem = [1, -1].map(dir => {
+  const link = new THREE.Mesh(diamond, glow);
+  link.userData.dir = dir; scene.add(link); return link;
+});
+let shown = document.body.classList.contains('home') ? 1 : 0, mx = 0, my = 0, tx = 0, ty = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, {passive: true});
+
 let sections = [], W, H, scale, spacing, edge;
 function layout() {
   W = innerWidth; H = innerHeight;
@@ -212,6 +253,12 @@ function layout() {
   spacing = size.y * scale * 0.924;              // end links just hook into each other
   const margin = (W - 800) / 2;
   edge = Math.max(margin / 2, width * 0.12);     // on phones, only a sliver shows
+  const span = Math.min(H * 0.68, W * 0.9);      // height of one big diamond, in pixels
+  for (const link of emblem) {
+    const s = span / 2.5, d = link.userData.dir;
+    link.scale.set(s, s, s);
+    link.position.set(W / 2, -H / 2 + d * span * 0.215, d * s * 0.3);
+  }
   sections.forEach(s => scene.remove(s.holder));
   sections = [];
   const count = Math.ceil(H / spacing) + 3;
@@ -258,6 +305,15 @@ function frame(now) {
     s.holder.rotation.z = Math.atan2(bottom - top, spacing) * (s.side ? -1 : 1);
     // turn every other section 90 degrees, so linked ends cross instead of merging
     s.twist.rotation.y = Math.PI / 7 + (((k % 2) + 2) % 2) * Math.PI / 2 + (hash(k, s.side) - .5) * .15;
+  }
+  // the emblem fades in and out, and leans a little towards the cursor
+  shown += Math.max(-dt / 1.2, Math.min(dt / 1.2, (document.body.classList.contains('home') ? 1 : 0) - shown));
+  glow.opacity = shown;
+  if (!calm) { tx += (mx - tx) * Math.min(1, dt * 4); ty += (my - ty) * Math.min(1, dt * 4); }
+  for (const link of emblem) {
+    const amount = link.userData.dir > 0 ? 1 : 0.65;
+    link.visible = shown > 0.01;
+    link.rotation.set(ty * 0.14 * amount, tx * 0.2 * amount, 0);
   }
   renderer.render(scene, camera);
 }
